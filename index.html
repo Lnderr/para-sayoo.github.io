@@ -1583,13 +1583,17 @@ button:hover{
 }
 #p9 .forever-title {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     justify-content: center;
     align-items: center;
-    gap: .015em;
+    gap: .005em;
+    width: 100%;
+    max-width: 100%;
+    white-space: nowrap;
     font-family: 'Playfair Display', serif;
     font-weight: 700;
-    font-size: clamp(2.35rem, 9vw, 7rem);
+    /* Keep the complete phrase on one line at every screen width. */
+    font-size: clamp(1.45rem, 8.2vw, 5.7rem);
     line-height: 1.12;
     color: #d6336c;
     text-shadow: 0 7px 0 rgba(255,255,255,.5), 0 14px 30px rgba(164,54,105,.22);
@@ -1597,6 +1601,7 @@ button:hover{
 }
 #p9 .forever-title .letter {
     display: inline-block;
+    flex: 0 0 auto;
     cursor: pointer;
     user-select: none;
     padding: 0 .012em;
@@ -1617,6 +1622,7 @@ button:hover{
     color: #ff4d88;
 }
 #p9 .forever-title .word-space {
+    flex: 0 0 .28em;
     width: .28em;
 }
 #p9 .final-subtitle {
@@ -1659,6 +1665,10 @@ button:hover{
     50% { opacity: 1; }
 }
 @media (max-width: 520px) {
+    #p9 .forever-title {
+        font-size: clamp(1.35rem, 8.1vw, 2.65rem);
+        letter-spacing: -.025em;
+    }
     #p9 { padding: 12px; }
     #p9 .final-content { padding: 20px 6px; }
     #p9 .final-polaroid-rain .falling-polaroid { width: 82px; padding: 6px 6px 14px; }
