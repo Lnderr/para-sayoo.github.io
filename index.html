@@ -1399,6 +1399,147 @@ button:hover{
 
 }
 
+
+
+/* ========================================= */
+/* PAGE 8 — LOVE IN SPACE                    */
+/* ========================================= */
+
+#p8 {
+    overflow-y: auto;
+    background: radial-gradient(ellipse at top, #553d78 0%, #211b3d 55%, #100f25 100%);
+    color: #fff;
+}
+
+#p8 .space-card {
+    width: min(96%, 560px);
+    padding: 26px 22px;
+    border-radius: 26px;
+    background: rgba(255, 242, 249, .96);
+    color: #70445e;
+    box-shadow: 0 20px 60px rgba(10, 5, 30, .35);
+    text-align: center;
+    position: relative;
+    z-index: 10;
+}
+
+#p8 .space-title {
+    font-family: 'Playfair Display', serif;
+    color: #d6336c;
+    font-size: 2rem;
+    margin: 4px 0 5px;
+}
+
+#p8 .space-subtitle {
+    font-family: 'Caveat', cursive;
+    font-size: 1.3rem;
+    color: #9b6682;
+    margin-bottom: 15px;
+}
+
+#p8 .space-hud {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 12px 2px 9px;
+    color: #c94c72;
+    font-weight: 600;
+    font-size: .9rem;
+}
+
+#loveGameWrap {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid #f4a6c5;
+    border-radius: 18px;
+    background: #17132e;
+    box-shadow: 0 8px 25px rgba(110, 45, 90, .18);
+}
+
+#loveGameCanvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 480 / 520;
+    touch-action: none;
+}
+
+#loveGameOverlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    background: rgba(22, 15, 43, .82);
+    color: white;
+    text-align: center;
+}
+
+#loveGameOverlay h2 {
+    font-family: 'Playfair Display', serif;
+    color: #ffb8d4;
+    font-size: 1.8rem;
+}
+
+#loveGameOverlay p {
+    max-width: 330px;
+    font-size: .9rem;
+    line-height: 1.6;
+}
+
+#loveGameOverlay[hidden] {
+    display: none;
+}
+
+#p8 .game-button {
+    background: #ff6b9d;
+    color: white;
+    box-shadow: 0 8px 20px rgba(255, 77, 136, .28);
+    margin: 5px;
+}
+
+#p8 .game-button.secondary-game {
+    background: white;
+    color: #d6336c;
+    border: 1px solid #ffc2d6;
+    box-shadow: none;
+}
+
+#p8 .game-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin: 12px 0 2px;
+}
+
+#p8 .game-controls button {
+    min-width: 66px;
+    padding: 12px 18px;
+    margin: 0;
+    background: #ffe2ed;
+    color: #bd4777;
+    box-shadow: none;
+    border: 1px solid #f7bfd4;
+    touch-action: none;
+    user-select: none;
+}
+
+#p8 .game-hint {
+    color: #98778a;
+    font-size: .78rem;
+    margin-top: 9px;
+}
+
+@media (max-width: 520px) {
+    #p8 .space-card { padding: 20px 13px; }
+    #p8 .space-title { font-size: 1.65rem; }
+}
+
 </style>
 
 </head>
@@ -1971,10 +2112,52 @@ button:hover{
             I hope this made you smile, Shaa. 😁🌷
         </p>
 
+        <button onclick="show('p8')" style="margin-top:22px">
+            One tiny surprise before you go... 🚀💗
+        </button>
+
     </div>
 
 </section>
 
+
+
+<!-- ========================================= -->
+<!-- PAGE 8 — LOVE IN SPACE                    -->
+<!-- ========================================= -->
+
+<section id="p8" class="page">
+    <div class="space-card">
+        <div style="font-size:42px">🌙💗✨</div>
+        <h1 class="space-title">Love in Space</h1>
+        <p class="space-subtitle">a tiny game, made with a whole lot of love</p>
+
+        <div class="space-hud">
+            <span>⭐ Score: <span id="loveScore">0</span></span>
+            <span>💗 Lives: <span id="loveLives">3</span></span>
+        </div>
+
+        <div id="loveGameWrap">
+            <canvas id="loveGameCanvas" width="480" height="520"
+                    aria-label="Love in Space arcade game"></canvas>
+            <div id="loveGameOverlay">
+                <div style="font-size:48px">💘</div>
+                <h2 id="loveOverlayTitle">Ready, space sweetheart?</h2>
+                <p id="loveOverlayText">Catch the stars, send hearts flying, and clear the sky of broken hearts. You've got this! ✨</p>
+                <button class="game-button" id="loveStartButton" onclick="startLoveGame()">PLAY WITH LOVE 💗</button>
+            </div>
+        </div>
+
+        <div class="game-controls">
+            <button id="loveLeft" aria-label="Move left">←</button>
+            <button id="loveShoot" aria-label="Shoot hearts">💗</button>
+            <button id="loveRight" aria-label="Move right">→</button>
+        </div>
+
+        <p class="game-hint">Move: ← → or A / D &nbsp; · &nbsp; Shoot: SPACE</p>
+        <button class="game-button secondary-game" onclick="show('p7')">← Back to my little note</button>
+    </div>
+</section>
 
 <script>
 
@@ -3403,6 +3586,221 @@ setInterval(()=>{
 /* ========================================= */
 
 startQuiz();
+
+
+
+/* ========================================= */
+/* LOVE IN SPACE — ROMANTIC ARCADE GAME      */
+/* ========================================= */
+
+const loveCanvas = document.getElementById("loveGameCanvas");
+const loveCtx = loveCanvas.getContext("2d");
+const loveOverlay = document.getElementById("loveGameOverlay");
+const loveOverlayTitle = document.getElementById("loveOverlayTitle");
+const loveOverlayText = document.getElementById("loveOverlayText");
+const loveStartButton = document.getElementById("loveStartButton");
+
+let lovePlayer, loveShots, loveEnemies, loveScore, loveLives;
+let loveDirection, loveFrame, loveRunning = false, loveAnimation = null;
+let loveKeys = {};
+let loveStars = Array.from({length: 65}, (_, i) => ({
+    x: (i * 83) % 480,
+    y: (i * 127) % 520,
+    size: (i % 3) + 1,
+    phase: i * .7
+}));
+
+function resetLoveGame() {
+    lovePlayer = { x: 215, y: 465, width: 50, speed: 5 };
+    loveShots = [];
+    loveEnemies = [];
+    loveScore = 0;
+    loveLives = 3;
+    loveDirection = 1;
+    loveFrame = 0;
+
+    for (let row = 0; row < 3; row++) {
+        for (let col = 0; col < 7; col++) {
+            loveEnemies.push({
+                x: 38 + col * 62,
+                y: 55 + row * 48,
+                width: 30,
+                height: 28
+            });
+        }
+    }
+    updateLoveHUD();
+}
+
+function updateLoveHUD() {
+    document.getElementById("loveScore").textContent = loveScore;
+    document.getElementById("loveLives").textContent = loveLives;
+}
+
+function startLoveGame() {
+    if (loveAnimation) cancelAnimationFrame(loveAnimation);
+    resetLoveGame();
+    loveRunning = true;
+    loveOverlay.hidden = true;
+    loveLoop();
+}
+
+function endLoveGame(won) {
+    loveRunning = false;
+    if (loveAnimation) cancelAnimationFrame(loveAnimation);
+    loveOverlay.hidden = false;
+    loveOverlayTitle.textContent = won ? "You filled the sky with love! 💖" : "A little more stardust? 🌷";
+    loveOverlayText.textContent = won
+        ? "You did it! Every broken heart has been chased away. Here's a little victory sparkle just for you."
+        : "That was still lovely. Want to give it another try?";
+    loveStartButton.textContent = won ? "PLAY AGAIN 💗" : "TRY AGAIN 💗";
+    drawLoveScene();
+}
+
+function drawLoveScene() {
+    const g = loveCtx.createLinearGradient(0, 0, 0, 520);
+    g.addColorStop(0, "#17132e");
+    g.addColorStop(1, "#39264e");
+    loveCtx.fillStyle = g;
+    loveCtx.fillRect(0, 0, 480, 520);
+
+    loveStars.forEach((star, i) => {
+        const alpha = .45 + .45 * Math.sin(loveFrame * .035 + star.phase);
+        loveCtx.globalAlpha = alpha;
+        loveCtx.fillStyle = i % 5 === 0 ? "#ffbad8" : "#fff4fb";
+        loveCtx.beginPath();
+        loveCtx.arc(star.x, star.y, star.size, 0, Math.PI * 2);
+        loveCtx.fill();
+    });
+    loveCtx.globalAlpha = 1;
+
+    // A soft crescent moon
+    loveCtx.fillStyle = "#ffe5a8";
+    loveCtx.beginPath();
+    loveCtx.arc(420, 55, 19, 0, Math.PI * 2);
+    loveCtx.fill();
+    loveCtx.fillStyle = "#17132e";
+    loveCtx.beginPath();
+    loveCtx.arc(430, 47, 17, 0, Math.PI * 2);
+    loveCtx.fill();
+
+    if (lovePlayer) {
+        loveCtx.font = "38px serif";
+        loveCtx.textAlign = "center";
+        loveCtx.fillText("💘", lovePlayer.x + 25, lovePlayer.y + 31);
+    }
+
+    loveCtx.font = "25px serif";
+    loveCtx.textAlign = "center";
+    loveShots.forEach(shot => loveCtx.fillText("💗", shot.x, shot.y));
+
+    loveCtx.font = "26px serif";
+    loveEnemies.forEach(enemy => loveCtx.fillText("💔", enemy.x + 15, enemy.y + 24));
+}
+
+function loveLoop() {
+    if (!loveRunning) return;
+
+    // Stop the game loop when the visitor leaves this page.
+    if (!document.getElementById("p8").classList.contains("active")) {
+        loveRunning = false;
+        return;
+    }
+
+    loveFrame++;
+
+    if (loveKeys.ArrowLeft || loveKeys.KeyA) lovePlayer.x -= lovePlayer.speed;
+    if (loveKeys.ArrowRight || loveKeys.KeyD) lovePlayer.x += lovePlayer.speed;
+    lovePlayer.x = Math.max(0, Math.min(430, lovePlayer.x));
+
+    if (loveKeys.Space && loveFrame % 13 === 0) {
+        loveShots.push({ x: lovePlayer.x + 25, y: lovePlayer.y });
+    }
+
+    loveShots.forEach(shot => shot.y -= 7);
+    loveShots = loveShots.filter(shot => shot.y > -20);
+
+    let hitEdge = false;
+    const enemySpeed = 0.8 + Math.min(loveScore / 250, 1.8);
+    loveEnemies.forEach(enemy => {
+        enemy.x += loveDirection * enemySpeed;
+        if (enemy.x < 5 || enemy.x + enemy.width > 475) hitEdge = true;
+    });
+
+    if (hitEdge) {
+        loveDirection *= -1;
+        loveEnemies.forEach(enemy => enemy.y += 15);
+    }
+
+    // Heart shots remove broken-heart targets.
+    for (let si = loveShots.length - 1; si >= 0; si--) {
+        const shot = loveShots[si];
+        const hitIndex = loveEnemies.findIndex(enemy =>
+            shot.x > enemy.x - 8 &&
+            shot.x < enemy.x + enemy.width + 8 &&
+            shot.y > enemy.y - 10 &&
+            shot.y < enemy.y + enemy.height
+        );
+        if (hitIndex !== -1) {
+            loveEnemies.splice(hitIndex, 1);
+            loveShots.splice(si, 1);
+            loveScore += 10;
+            updateLoveHUD();
+        }
+    }
+
+    if (loveEnemies.some(enemy => enemy.y + enemy.height >= lovePlayer.y)) {
+        loveLives--;
+        updateLoveHUD();
+        loveEnemies = loveEnemies.filter(enemy => enemy.y < lovePlayer.y - 25);
+        if (loveLives <= 0) {
+            drawLoveScene();
+            endLoveGame(false);
+            return;
+        }
+    }
+
+    drawLoveScene();
+
+    if (loveEnemies.length === 0) {
+        endLoveGame(true);
+        return;
+    }
+
+    loveAnimation = requestAnimationFrame(loveLoop);
+}
+
+document.addEventListener("keydown", event => {
+    if (["ArrowLeft", "ArrowRight", "Space"].includes(event.code) &&
+        document.getElementById("p8").classList.contains("active")) {
+        event.preventDefault();
+    }
+    loveKeys[event.code] = true;
+});
+
+document.addEventListener("keyup", event => {
+    loveKeys[event.code] = false;
+});
+
+function bindLoveControl(id, key) {
+    const button = document.getElementById(id);
+    button.addEventListener("pointerdown", event => {
+        event.preventDefault();
+        loveKeys[key] = true;
+        button.setPointerCapture(event.pointerId);
+    });
+    ["pointerup", "pointercancel", "lostpointercapture"].forEach(type => {
+        button.addEventListener(type, () => loveKeys[key] = false);
+    });
+}
+
+bindLoveControl("loveLeft", "ArrowLeft");
+bindLoveControl("loveRight", "ArrowRight");
+bindLoveControl("loveShoot", "Space");
+
+resetLoveGame();
+drawLoveScene();
+
 
 
 </script>
