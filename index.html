@@ -1540,6 +1540,131 @@ button:hover{
     #p8 .space-title { font-size: 1.65rem; }
 }
 
+
+
+/* ========================================= */
+/* PAGE 9 — LANNIEE FOREVERR                 */
+/* ========================================= */
+#p9 {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(255,220,237,.92), rgba(255,178,207,.78) 42%, rgba(197,155,215,.88) 100%);
+}
+#p9 .final-polaroid-rain {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 1;
+}
+#p9 .final-polaroid-rain .falling-polaroid {
+    width: 112px;
+    padding: 8px 8px 19px;
+    opacity: .92;
+}
+#p9 .final-polaroid-rain .falling-photo { height: 88px; }
+#p9 .final-polaroid-rain .falling-caption { font-size: 8px; }
+#p9 .final-content {
+    position: relative;
+    z-index: 5;
+    width: min(96%, 1050px);
+    text-align: center;
+    padding: 28px 18px;
+}
+#p9 .final-prelude {
+    font-family: 'Caveat', cursive;
+    color: #a34f78;
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    margin-bottom: 16px;
+    animation: preludeReveal 1.1s both;
+}
+#p9 .forever-title {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .015em;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: clamp(2.35rem, 9vw, 7rem);
+    line-height: 1.12;
+    color: #d6336c;
+    text-shadow: 0 7px 0 rgba(255,255,255,.5), 0 14px 30px rgba(164,54,105,.22);
+    filter: drop-shadow(0 5px 12px rgba(180,65,120,.16));
+}
+#p9 .forever-title .letter {
+    display: inline-block;
+    cursor: pointer;
+    user-select: none;
+    padding: 0 .012em;
+    animation: letterExcited 1.1s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 65ms);
+    transform-origin: 50% 85%;
+    transition: color .2s, text-shadow .2s;
+    -webkit-tap-highlight-color: transparent;
+}
+#p9 .forever-title .letter:hover,
+#p9 .forever-title .letter:focus-visible {
+    color: #ff4d88;
+    text-shadow: 0 0 18px rgba(255,77,136,.55);
+    outline: none;
+}
+#p9 .forever-title .letter.popped {
+    animation: letterPop .55s cubic-bezier(.2,1.7,.4,1) both;
+    color: #ff4d88;
+}
+#p9 .forever-title .word-space {
+    width: .28em;
+}
+#p9 .final-subtitle {
+    margin: 25px auto 0;
+    max-width: 600px;
+    color: #75445f;
+    font-family: 'Caveat', cursive;
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    animation: preludeReveal 1.2s .5s both;
+}
+#p9 .final-hint {
+    color: #915b78;
+    font-size: .85rem;
+    margin-top: 22px;
+    animation: softPulse 2s ease-in-out infinite;
+}
+#p9 .final-sparkle {
+    font-size: clamp(1.5rem, 4vw, 2.6rem);
+    margin-bottom: 12px;
+    animation: tinyFloat 3s ease-in-out infinite;
+}
+@keyframes letterExcited {
+    0%, 100% { transform: translateY(0) rotate(0) scale(1); }
+    25% { transform: translateY(-9px) rotate(-4deg) scale(1.04); }
+    55% { transform: translateY(2px) rotate(3deg) scale(.98); }
+    78% { transform: translateY(-4px) rotate(-2deg) scale(1.02); }
+}
+@keyframes letterPop {
+    0% { transform: scale(1) rotate(0); }
+    35% { transform: scale(1.55) rotate(-12deg) translateY(-18px); }
+    70% { transform: scale(.88) rotate(10deg) translateY(3px); }
+    100% { transform: scale(1.12) rotate(0); }
+}
+@keyframes preludeReveal {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@keyframes softPulse {
+    0%,100% { opacity: .65; }
+    50% { opacity: 1; }
+}
+@media (max-width: 520px) {
+    #p9 { padding: 12px; }
+    #p9 .final-content { padding: 20px 6px; }
+    #p9 .final-polaroid-rain .falling-polaroid { width: 82px; padding: 6px 6px 14px; }
+    #p9 .final-polaroid-rain .falling-photo { height: 65px; }
+    #p9 .final-polaroid-rain .falling-caption { font-size: 7px; }
+}
+
 </style>
 
 </head>
@@ -2156,6 +2281,42 @@ button:hover{
 
         <p class="game-hint">Move: ← → or A / D &nbsp; · &nbsp; Shoot: SPACE</p>
         <button class="game-button secondary-game" onclick="show('p7')">← Back to my little note</button>
+    </div>
+</section>
+
+
+
+<!-- ========================================= -->
+<!-- PAGE 9 — THE FINAL SURPRISE               -->
+<!-- ========================================= -->
+<section id="p9" class="page">
+    <div class="final-polaroid-rain" id="finalPolaroidRain"></div>
+
+    <div class="final-content">
+        <div class="final-sparkle">✨ 💗 ✨</div>
+        <div class="final-prelude">And finally...</div>
+
+        <h1 class="forever-title" id="foreverTitle" aria-label="LANNIEE FOREVERR">
+            <span class="letter" style="--i:0" role="button" tabindex="0">L</span>
+            <span class="letter" style="--i:1" role="button" tabindex="0">A</span>
+            <span class="letter" style="--i:2" role="button" tabindex="0">N</span>
+            <span class="letter" style="--i:3" role="button" tabindex="0">N</span>
+            <span class="letter" style="--i:4" role="button" tabindex="0">I</span>
+            <span class="letter" style="--i:5" role="button" tabindex="0">E</span>
+            <span class="letter" style="--i:6" role="button" tabindex="0">E</span>
+            <span class="word-space" aria-hidden="true"></span>
+            <span class="letter" style="--i:7" role="button" tabindex="0">F</span>
+            <span class="letter" style="--i:8" role="button" tabindex="0">O</span>
+            <span class="letter" style="--i:9" role="button" tabindex="0">R</span>
+            <span class="letter" style="--i:10" role="button" tabindex="0">E</span>
+            <span class="letter" style="--i:11" role="button" tabindex="0">V</span>
+            <span class="letter" style="--i:12" role="button" tabindex="0">E</span>
+            <span class="letter" style="--i:13" role="button" tabindex="0">R</span>
+            <span class="letter" style="--i:14" role="button" tabindex="0">R</span>
+        </h1>
+
+        <p class="final-subtitle">a little something to remind you that you're very, very special. 💞</p>
+        <p class="final-hint">psst... tap the letters!! they get excited hehe ♡</p>
     </div>
 </section>
 
@@ -3295,7 +3456,7 @@ const polaroidData=[
     {
 
         image:
-            "photos/pix1.png",
+            "photos/pix1.webp",
 
         caption:
             "a little memory"
@@ -3305,7 +3466,7 @@ const polaroidData=[
     {
 
         image:
-            "photos/pix2.png",
+            "photos/pix2.webp",
 
         caption:
             "pretty moments"
@@ -3315,7 +3476,7 @@ const polaroidData=[
     {
 
         image:
-            "photos/pix3.png",
+            "photos/pix3.webp",
 
         caption:
             "kilig moments"
@@ -3325,7 +3486,7 @@ const polaroidData=[
     {
 
         image:
-            "photos/pix4.png",
+            "photos/pix4.webp",
 
         caption:
             "just for you"
@@ -3335,7 +3496,7 @@ const polaroidData=[
     {
 
         image:
-            "photos/pix5.png",
+            "photos/pix5.webp",
 
         caption:
             "ang cutee"
@@ -3345,62 +3506,13 @@ const polaroidData=[
     {
 
         image:
-            "photos/pix6.png",
+            "photos/pix6.webp",
 
         caption:
             "little babyy"
 
-    },
-        
-    {
+    }
 
-        image:
-            "photos/pix7.png",
-
-        caption:
-            "Hannie koo"
-
-    },
-        
-    {
-
-        image:
-            "photos/pix8.png",
-
-        caption:
-            "Miss na kita"
-
-    },
-        
-    {
-
-        image:
-            "photos/pix9.png",
-
-        caption:
-            "ASHWAHHSAHA"
-
-    },
-        
-    {
-
-        image:
-            "photos/pix10.png",
-
-        caption:
-            "ANLAKI NG TIYAN KO"
-
-    },
-        
-    {
-
-        image:
-            "photos/pix10.png",
-
-        caption:
-            "ANG FUNNY NETOO"
-
-    },
 ];
 
 
@@ -3662,7 +3774,16 @@ function endLoveGame(won) {
     loveOverlayText.textContent = won
         ? "HUIII ANG GALINGGG pinasabog mo lahat ng mga broken hearts nayonn!!! hehehhee"
         : "That was still lovely. Want to give it another try?";
-    loveStartButton.textContent = won ? "PLAY AGAIN 💗" : "TRY AGAIN 💗";
+    if (won) {
+        loveStartButton.textContent = "CONTINUE TO THE FINAL SURPRISE ✨";
+        loveStartButton.onclick = () => {
+            show("p9");
+            startFinalPolaroidRain();
+        };
+    } else {
+        loveStartButton.textContent = "TRY AGAIN 💗";
+        loveStartButton.onclick = startLoveGame;
+    }
     drawLoveScene();
 }
 
@@ -3810,6 +3931,76 @@ bindLoveControl("loveShoot", "Space");
 resetLoveGame();
 drawLoveScene();
 
+
+/* ========================================= */
+/* FINAL PAGE — FALLING MEMORIES + LETTERS   */
+/* ========================================= */
+
+let finalPolaroidInterval = null;
+
+function createFinalPolaroid() {
+    const container = document.getElementById("finalPolaroidRain");
+    if (!container) return;
+
+    const data = polaroidData[Math.floor(Math.random() * polaroidData.length)];
+    const polaroid = document.createElement("div");
+    polaroid.className = "falling-polaroid";
+    polaroid.innerHTML = `
+        <div class="falling-photo">
+            <img src="${data.image}" alt="A little memory" loading="lazy">
+        </div>
+        <div class="falling-caption">${data.caption}</div>
+    `;
+    polaroid.style.left = (Math.random() * 92) + "vw";
+    polaroid.style.setProperty("--rotation", (-18 + Math.random() * 36) + "deg");
+    const duration = 8 + Math.random() * 5;
+    polaroid.style.animationDuration = duration + "s";
+    container.appendChild(polaroid);
+    setTimeout(() => polaroid.remove(), (duration + 1) * 1000);
+}
+
+function startFinalPolaroidRain() {
+    if (finalPolaroidInterval) clearInterval(finalPolaroidInterval);
+    const container = document.getElementById("finalPolaroidRain");
+    container.innerHTML = "";
+
+    for (let i = 0; i < 10; i++) {
+        setTimeout(createFinalPolaroid, i * 450);
+    }
+    finalPolaroidInterval = setInterval(createFinalPolaroid, 650);
+}
+
+function popFinalLetter(letter) {
+    letter.classList.remove("popped");
+    // Restart the animation so every tap triggers a fresh bounce.
+    void letter.offsetWidth;
+    letter.classList.add("popped");
+    setTimeout(() => letter.classList.remove("popped"), 600);
+
+    if (typeof confetti === "function") {
+        const rect = letter.getBoundingClientRect();
+        confetti({
+            particleCount: 14,
+            spread: 55,
+            startVelocity: 22,
+            origin: {
+                x: (rect.left + rect.width / 2) / window.innerWidth,
+                y: (rect.top + rect.height / 2) / window.innerHeight
+            },
+            colors: ["#ff4d88", "#ffc2d6", "#ffffff", "#d6336c"]
+        });
+    }
+}
+
+document.querySelectorAll("#foreverTitle .letter").forEach(letter => {
+    letter.addEventListener("click", () => popFinalLetter(letter));
+    letter.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            popFinalLetter(letter);
+        }
+    });
+});
 
 
 </script>
